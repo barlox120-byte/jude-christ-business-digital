@@ -33,7 +33,7 @@ export function AboutSection() {
         {/* Main asymmetric 2-column layout matching reference composition */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.06fr_0.94fr] items-center gap-12 lg:gap-16">
           {/* Left column: story headline, real info, 3 check assurances & CTA */}
-          <div className="flex flex-col items-start text-left">
+          <div className="order-2 lg:order-1 flex flex-col items-start text-left">
             <h2
               id="apropos-heading"
               className="font-extrabold tracking-[-0.03em] leading-[1.02] text-[clamp(2.35rem,4.8vw,3.85rem)] text-white"
@@ -99,7 +99,7 @@ export function AboutSection() {
           </div>
 
           {/* Right column: B&W studio portrait with offset double-frame accent */}
-          <div className="relative mx-auto w-full max-w-[430px] lg:max-w-[465px] lg:justify-self-end pl-4 pb-4 sm:pl-5 sm:pb-5">
+          <div className="order-1 lg:order-2 relative mx-auto w-full max-w-[430px] lg:max-w-[465px] lg:justify-self-end pl-4 pb-4 sm:pl-5 sm:pb-5">
             {/* Subtle offset back frame mimicking reference composition */}
             <div
               aria-hidden="true"
