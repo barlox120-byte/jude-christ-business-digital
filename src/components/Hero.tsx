@@ -111,7 +111,7 @@ export function Hero() {
           </div>
 
           {/* Center frameless transparent cutout portrait in front of headline */}
-          <div className="relative z-20 mx-auto w-[min(325px,86vw)] sm:w-[410px] lg:w-[475px] xl:w-[505px] flex items-end justify-center pointer-events-none select-none">
+          <div className="relative z-20 mx-auto w-[min(370px,94vw)] sm:w-[480px] lg:w-[560px] xl:w-[610px] flex items-end justify-center pointer-events-none select-none">
             <img
               src="/assets/aistudio/ced27cfd-dc47-4247-b083-1943b2aa8354_77ae3a3d.png"
               alt="Portrait de Jude Christ en chemise blanche, cravate noire et gilet sans manche beige"
