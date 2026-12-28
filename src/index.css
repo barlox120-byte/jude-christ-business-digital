@@ -1,0 +1,413 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --color-background: #ffffff;
+  --color-text: #000000;
+  --color-accent: #0099ff;
+  --color-neutral-1: #f5f6f3;
+  --color-neutral-2: #cccccc;
+  --color-neutral-3: #888888;
+  --color-neutral-4: #272727;
+  --color-neutral-5: #151814;
+  --color-other-1: #f1ebdf;
+  --color-other-2: #e4e6f1;
+  --color-other-3: #0f5ecc;
+  --color-other-4: #3083ec;
+  --color-other-5: #81b5ff;
+  --color-ink-dark: #0b111e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    background-color: var(--color-background);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-neutral-5);
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a {
+    outline-color: var(--color-accent);
+  }
+}
+
+.jc-serif {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.jc-hero-bg {
+  background:
+    linear-gradient(
+      to top,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.96) 9%,
+      rgba(255, 255, 255, 0.52) 19%,
+      rgba(255, 255, 255, 0) 34%
+    ),
+    radial-gradient(
+      ellipse 52% 40% at 50% 10%,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(255, 255, 255, 0.58) 46%,
+      rgba(255, 255, 255, 0) 88%
+    ),
+    radial-gradient(
+      ellipse 64% 58% at 50% 54%,
+      rgba(0, 153, 255, 0.98) 0%,
+      rgba(18, 134, 248, 0.9) 42%,
+      rgba(74, 168, 255, 0.68) 68%,
+      rgba(164, 214, 255, 0.28) 88%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 68% 68% at 4% 48%,
+      rgba(0, 149, 255, 0.94) 0%,
+      rgba(36, 152, 255, 0.78) 42%,
+      rgba(122, 194, 255, 0.42) 72%,
+      rgba(220, 239, 255, 0.14) 90%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 68% 68% at 96% 48%,
+      rgba(0, 149, 255, 0.94) 0%,
+      rgba(36, 152, 255, 0.78) 42%,
+      rgba(122, 194, 255, 0.42) 72%,
+      rgba(220, 239, 255, 0.14) 90%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    radial-gradient(
+      ellipse 95% 55% at 50% 34%,
+      rgba(116, 196, 255, 0.56) 0%,
+      rgba(196, 228, 255, 0.34) 60%,
+      rgba(245, 250, 255, 0.18) 100%
+    ),
+    #f2f8ff;
+}
+
+.jc-portrait-bottom-fade {
+  background: linear-gradient(
+    to top,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.88) 10%,
+    rgba(255, 255, 255, 0.32) 24%,
+    rgba(255, 255, 255, 0) 42%
+  );
+}
+
+.jc-cobalt-bg {
+  background: linear-gradient(135deg, #3083ec 0%, #0f5ecc 100%);
+}
+
+.jc-cobalt-hero-band {
+  background: radial-gradient(
+    75% 85% at 50% 25%,
+    rgba(129, 181, 255, 0.4) 0%,
+    #0099ff 50%,
+    #0f5ecc 100%
+  );
+}
+
+.jc-em-shimmer {
+  font-style: italic;
+  background: linear-gradient(90deg, #0f5ecc, #0099ff, #3083ec, #0f5ecc);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: jc-shimmer 4.5s linear infinite;
+}
+
+.jc-em-shimmer-light {
+  font-style: italic;
+  background: linear-gradient(90deg, #ffffff, #e4e6f1, #ffffff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 6px;
+}
+
+.jc-heading-underline::after {
+  content: "";
+  display: block;
+  height: 4px;
+  width: 72px;
+  background: linear-gradient(90deg, #0099ff, #0f5ecc);
+  border-radius: 9999px;
+  margin-top: 12px;
+}
+
+.jc-heading-underline-center::after {
+  margin-inline: auto;
+}
+
+.jc-portrait-mask {
+  -webkit-mask-image: linear-gradient(#000 72%, transparent);
+  mask-image: linear-gradient(#000 72%, transparent);
+}
+
+.jc-wall-mask {
+  -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+}
+
+.jc-ticker-track {
+  display: flex;
+  width: max-content;
+  animation: jc-marquee 30s linear infinite;
+}
+
+.jc-ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.jc-wall-track {
+  animation: jc-wall-up 90s linear infinite;
+}
+
+.jc-wall-container:hover .jc-wall-track,
+.jc-wall-container:focus-within .jc-wall-track,
+.jc-wall-container:active .jc-wall-track {
+  animation-play-state: paused;
+}
+
+.jc-glow-btn {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.jc-glow-btn::before,
+.jc-glow-btn::after {
+  content: "";
+  position: absolute;
+  width: 42%;
+  height: 3px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--jc-gl, #81b5ff),
+    #fff,
+    var(--jc-gl, #81b5ff),
+    transparent
+  );
+  box-shadow: 0 0 12px 2px var(--jc-gl, #81b5ff);
+  animation: jc-gbx 3s ease-in-out infinite alternate;
+}
+
+.jc-glow-btn::before {
+  top: -2px;
+  left: 8%;
+}
+
+.jc-glow-btn::after {
+  bottom: -2px;
+  left: 50%;
+  animation-direction: alternate-reverse;
+}
+
+.jc-glow-blue {
+  --jc-gl: #0099ff;
+}
+
+.jc-card-stack::before,
+.jc-card-stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: #e4e6f1;
+  border: 1px solid #d0d6e8;
+  pointer-events: none;
+}
+
+.jc-card-stack::before {
+  transform: translate(10px, -8px) rotate(2.4deg);
+  z-index: 0;
+}
+
+.jc-card-stack::after {
+  transform: translate(20px, -16px) rotate(4.6deg);
+  z-index: -1;
+  opacity: 0.65;
+  background: #f5f6f3;
+}
+
+.jc-chat-fab {
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.jc-chat-fab:hover {
+  transform: translateY(-2px);
+}
+
+.jc-chat-fab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 3px solid var(--color-accent);
+  animation: jc-cbr 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+.jc-chat-tooltip {
+  animation: jc-cbl 7s both;
+}
+
+.jc-chat-fab:hover .jc-chat-tooltip,
+.jc-chat-fab:focus-visible .jc-chat-tooltip {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes jc-shimmer {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes jc-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes jc-wall-up {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes jc-gbx {
+  0% {
+    left: 6%;
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    left: 52%;
+    opacity: 0.35;
+  }
+}
+
+@keyframes jc-cbr {
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes jc-cbl {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.jc-pin-orb {
+  background: radial-gradient(
+    circle at 32% 28%,
+    #b7daff 0%,
+    #3083ec 36%,
+    #0f5ecc 76%,
+    #083578 100%
+  );
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.72),
+    inset 0 -2px 4px rgba(7, 11, 20, 0.42),
+    0 5px 12px rgba(15, 94, 204, 0.42);
+}
+
+.jc-connector-flow {
+  animation: jc-dash-flow 1.8s linear infinite;
+}
+
+@keyframes jc-dash-flow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+/* Final CTA luminous violet-indigo card matching reference */
+.jc-cta-newsletter-bg {
+  background:
+    radial-gradient(
+      ellipse 68% 92% at 6% 18%,
+      rgba(214, 205, 255, 0.92) 0%,
+      rgba(164, 148, 255, 0.58) 28%,
+      rgba(78, 56, 255, 0) 64%
+    ),
+    radial-gradient(
+      ellipse 98% 58% at 52% 0%,
+      rgba(196, 184, 255, 0.85) 0%,
+      rgba(132, 116, 255, 0.5) 38%,
+      rgba(58, 34, 255, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 52% 72% at 96% 10%,
+      rgba(176, 162, 255, 0.68) 0%,
+      rgba(92, 70, 255, 0.26) 44%,
+      rgba(44, 16, 255, 0) 76%
+    ),
+    linear-gradient(180deg, #6252ff 0%, #3a20ff 44%, #260aff 100%);
+}
+
+/* About / Mon histoire full-bleed brand cobalt surface */
+.jc-about-bg {
+  background:
+    radial-gradient(
+      ellipse 46% 52% at 14% 88%,
+      rgba(0, 153, 255, 0.42) 0%,
+      rgba(48, 131, 236, 0.16) 44%,
+      rgba(15, 94, 204, 0) 76%
+    ),
+    radial-gradient(
+      ellipse 44% 58% at 88% 24%,
+      rgba(129, 181, 255, 0.24) 0%,
+      rgba(15, 94, 204, 0) 72%
+    ),
+    linear-gradient(
+      145deg,
+      #0c4bb5 0%,
+      #0a3d96 52%,
+      #072b6b 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jc-em-shimmer,
+  .jc-ticker-track,
+  .jc-wall-track,
+  .jc-glow-btn::before,
+  .jc-glow-btn::after,
+  .jc-chat-fab::before,
+  .jc-chat-tooltip,
+  .jc-connector-flow {
+    animation: none !important;
+  }
+
+  .jc-wall-container {
+    overflow-y: auto;
+  }
+}
