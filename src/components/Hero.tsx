@@ -75,7 +75,7 @@ export function Hero() {
         </div>
 
         {/* 3-column composition: portrait rises in front of the headline */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-end gap-4 lg:gap-4 -mt-5 sm:-mt-9 lg:-mt-14">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-end gap-3 lg:gap-4 -mt-4 sm:-mt-8 lg:-mt-14">
           {/* Left column: editorial statement + social proof avatars */}
           <div className="hidden lg:flex flex-col justify-end gap-5 self-stretch pb-12 pt-28">
             <p className="text-[14.5px] font-medium leading-relaxed text-[#0b111e] max-w-[295px]">
@@ -111,14 +111,14 @@ export function Hero() {
           </div>
 
           {/* Center frameless transparent cutout portrait in front of headline */}
-          <div className="relative z-20 mx-auto w-[min(315px,90vw)] sm:w-[480px] lg:w-[560px] xl:w-[610px] flex items-end justify-center pointer-events-none select-none">
+          <div className="relative z-20 mx-auto w-[min(285px,82vw)] sm:w-[440px] lg:w-[560px] xl:w-[610px] flex items-end justify-center pointer-events-none select-none overflow-hidden">
             <img
               src="/assets/aistudio/ced27cfd-dc47-4247-b083-1943b2aa8354_77ae3a3d.png"
               alt="Portrait de Jude Christ en chemise blanche, cravate noire et gilet sans manche beige"
               width={980}
               height={1080}
               loading="eager"
-              className="block w-full h-auto object-contain object-bottom jc-portrait-mask lg:[mask-image:none] lg:[-webkit-mask-image:none]"
+              className="block w-full h-auto -translate-x-[3.4%] object-contain object-bottom jc-portrait-mask lg:[mask-image:none] lg:[-webkit-mask-image:none]"
             />
             {/* Seamless white floor fade on desktop */}
             <div
@@ -149,7 +149,7 @@ export function Hero() {
           </div>
 
           {/* Mobile compact info stack directly below portrait */}
-          <div className="lg:hidden relative z-30 flex flex-col items-center text-center gap-2.5 mt-3 sm:mt-4 pb-6">
+          <div className="lg:hidden relative z-30 flex flex-col items-center text-center gap-2.5 mt-1.5 sm:mt-3 pb-7">
             <div className="inline-flex items-center gap-2 bg-white border border-[#e4e6f1] rounded-full px-3.5 py-1.5 shadow-[0_6px_18px_rgba(15,94,204,0.12)]">
               <span
                 aria-hidden="true"
