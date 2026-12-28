@@ -319,8 +319,16 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Compact dark corner pill matching reference "credits" badge */}
-            <div className="absolute right-3 sm:right-4 bottom-2.5 sm:bottom-3 z-30">
+            {/* Compact dark corner pills matching reference "credits" badge */}
+            <div className="absolute left-3 right-3 sm:left-4 sm:right-4 bottom-2.5 sm:bottom-3 z-30 flex flex-wrap items-center justify-between gap-2">
+              <a
+                href="https://cyprienmevi.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block rounded-full bg-[#0b111e] hover:bg-[#1a2438] text-[#f5f3ee] text-[10.5px] sm:text-[11.5px] font-bold px-3 py-1 tracking-[-0.01em] shadow-sm whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              >
+                Site créé par MEVI Cyprien
+              </a>
               <span className="inline-block rounded-full bg-[#0b111e] text-[#f5f3ee] text-[10.5px] sm:text-[11.5px] font-bold px-3 py-1 tracking-[-0.01em] shadow-sm whitespace-nowrap">
                 © 2026 Jude Christ
               </span>
