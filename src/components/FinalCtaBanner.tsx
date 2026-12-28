@@ -190,7 +190,7 @@ export function FinalCtaBanner() {
                 href={WHATSAPP_GROUP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 rounded-[10px] bg-white/15 hover:bg-white/25 text-white border border-white/40 backdrop-blur-sm font-semibold text-[13.5px] sm:text-[14.5px] px-5 sm:px-6 py-2.5 sm:py-3 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-3"
+                className="group inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#25D366] hover:bg-[#1fb959] text-[#052611] font-bold text-[13.5px] sm:text-[14.5px] px-5 sm:px-6 py-2.5 sm:py-3 shadow-[0_12px_26px_rgba(37,211,102,0.34)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-3"
               >
                 <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Rejoindre le groupe WhatsApp</span>
