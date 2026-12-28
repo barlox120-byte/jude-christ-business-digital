@@ -318,22 +318,23 @@ export function Footer() {
                 Jude Christ
               </div>
             </div>
-
-            {/* Compact dark corner pills matching reference "credits" badge */}
-            <div className="absolute left-3 right-3 sm:left-4 sm:right-4 bottom-2.5 sm:bottom-3 z-30 flex flex-wrap items-center justify-between gap-2">
-              <a
-                href="https://cyprienmevi.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block rounded-full bg-[#0b111e] hover:bg-[#1a2438] text-[#f5f3ee] text-[10.5px] sm:text-[11.5px] font-bold px-3 py-1 tracking-[-0.01em] shadow-sm whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
-              >
-                Site créé par MEVI Cyprien
-              </a>
-              <span className="inline-block rounded-full bg-[#0b111e] text-[#f5f3ee] text-[10.5px] sm:text-[11.5px] font-bold px-3 py-1 tracking-[-0.01em] shadow-sm whitespace-nowrap">
-                © 2026 Jude Christ
-              </span>
-            </div>
           </div>
+        </div>
+
+        {/* Clearly visible copyright & creator credit bar below the card */}
+        <div className="mt-4 pb-18 sm:pb-2 sm:pr-20 px-2 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[12.5px] sm:text-[13px] text-[#4f5b72]">
+          <p className="font-medium">© 2026 Jude Christ · Tous droits réservés</p>
+          <p>
+            Site créé par{' '}
+            <a
+              href="https://cyprienmevi.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-[#0f5ecc] hover:text-[#0b111e] underline underline-offset-4 decoration-[#0f5ecc]/45 hover:decoration-[#0b111e] transition-colors focus-visible:outline-2 focus-visible:outline-[#0f5ecc] focus-visible:outline-offset-2 rounded-sm"
+            >
+              MEVI Cyprien
+            </a>
+          </p>
         </div>
       </div>
     </footer>
