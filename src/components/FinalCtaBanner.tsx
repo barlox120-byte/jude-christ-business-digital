@@ -1,6 +1,6 @@
 import { useId } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { WHATSAPP_PAY_URL } from '../data/siteData';
+import { ArrowUpRight, Users } from 'lucide-react';
+import { WHATSAPP_GROUP_URL, WHATSAPP_PAY_URL } from '../data/siteData';
 
 function EnvelopeGraphic() {
   const uid = useId().replace(/:/g, '');
@@ -176,7 +176,7 @@ export function FinalCtaBanner() {
               premières ventes sur WhatsApp.
             </p>
 
-            <div className="mt-6 sm:mt-7 flex justify-center">
+            <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
                 href={WHATSAPP_PAY_URL}
                 target="_blank"
@@ -185,6 +185,15 @@ export function FinalCtaBanner() {
               >
                 <span>Rejoindre la formation</span>
                 <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.2] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+              <a
+                href={WHATSAPP_GROUP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center gap-2 rounded-[10px] bg-white/15 hover:bg-white/25 text-white border border-white/40 backdrop-blur-sm font-semibold text-[13.5px] sm:text-[14.5px] px-5 sm:px-6 py-2.5 sm:py-3 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-3"
+              >
+                <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Rejoindre le groupe WhatsApp</span>
               </a>
             </div>
           </div>
