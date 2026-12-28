@@ -13,7 +13,7 @@ export const WHATSAPP_INFO_URL =
   'https://wa.me/22947146037?text=Bonjour%20Jude%20Christ%2C%20je%20viens%20de%20visiter%20ton%20site%20et%20j%27aimerais%20avoir%20des%20informations%20sur%20ton%20accompagnement%20en%20produits%20digitaux.%20Merci.';
 
 export const WHATSAPP_GROUP_URL =
-  'https://chat.whatsapp.com/HhfoFuMHmzP4kdxF5ZYv2P?s=cl&p=a&iam=2';
+  'https://api.whatsapp.com/send/?phone=22947146037&text=Bonjour+Jude+Christ%2C+je+viens+de+visiter+ton+site+et+j%27aimerais+avoir+des+informations+sur+ton+accompagnement+en+produits+digitaux.+Merci.&type=phone_number&app_absent=0';
 
 export const NAV_LINKS = [
   { label: 'Accueil', href: '#accueil' },

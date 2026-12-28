@@ -95,6 +95,14 @@ export function Footer() {
                 >
                   {WHATSAPP_NUMBER}
                 </a>
+                <a
+                  href={WHATSAPP_GROUP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 text-[14px] sm:text-[15px] font-semibold text-[#e6f1ff] underline underline-offset-4 decoration-white/60 hover:text-white hover:decoration-white transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-3 rounded-sm"
+                >
+                  Rejoindre le groupe WhatsApp
+                </a>
               </div>
               <p className="mt-2.5 text-[12.5px] sm:text-[13px] text-white/80 leading-snug">
                 *Réponse rapide directement sur WhatsApp.
