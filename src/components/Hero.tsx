@@ -111,7 +111,7 @@ export function Hero() {
           </div>
 
           {/* Center frameless transparent cutout portrait in front of headline */}
-          <div className="relative z-20 mx-auto w-[min(370px,94vw)] sm:w-[480px] lg:w-[560px] xl:w-[610px] flex items-end justify-center pointer-events-none select-none">
+          <div className="relative z-20 mx-auto w-[min(315px,90vw)] sm:w-[480px] lg:w-[560px] xl:w-[610px] flex items-end justify-center pointer-events-none select-none">
             <img
               src="/assets/aistudio/ced27cfd-dc47-4247-b083-1943b2aa8354_77ae3a3d.png"
               alt="Portrait de Jude Christ en chemise blanche, cravate noire et gilet sans manche beige"
@@ -149,7 +149,7 @@ export function Hero() {
           </div>
 
           {/* Mobile compact info stack directly below portrait */}
-          <div className="lg:hidden relative z-30 flex flex-col items-center text-center gap-2.5 -mt-14 pb-6">
+          <div className="lg:hidden relative z-30 flex flex-col items-center text-center gap-2.5 mt-3 sm:mt-4 pb-6">
             <div className="inline-flex items-center gap-2 bg-white border border-[#e4e6f1] rounded-full px-3.5 py-1.5 shadow-[0_6px_18px_rgba(15,94,204,0.12)]">
               <span
                 aria-hidden="true"
