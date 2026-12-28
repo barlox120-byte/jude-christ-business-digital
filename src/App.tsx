@@ -45,7 +45,7 @@ export default function App() {
         </section>
 
         {/* Résultats personnels & Mobile Money */}
-        <ResultsSection />
+        <ResultsSection onZoom={openLightbox} />
 
         {/* Résultats élèves */}
         <StudentResultsSection onZoom={openLightbox} />

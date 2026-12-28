@@ -1,13 +1,16 @@
+import { useId } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { WHATSAPP_PAY_URL } from '../data/siteData';
 
-function EnvelopeGraphic({ side }: { side: 'left' | 'right' }) {
-  const filterId = `jc-env-flap-shadow-${side}`;
-  const bodyGradId = `jc-env-body-${side}`;
-  const flapGradId = `jc-env-flap-${side}`;
-  const leftFoldGradId = `jc-env-fold-l-${side}`;
-  const rightFoldGradId = `jc-env-fold-r-${side}`;
-  const bottomFoldGradId = `jc-env-fold-b-${side}`;
+function EnvelopeGraphic() {
+  const uid = useId().replace(/:/g, '');
+  const filterId = `jc-env-flap-shadow-${uid}`;
+  const bodyGradId = `jc-env-body-${uid}`;
+  const flapGradId = `jc-env-flap-${uid}`;
+  const leftFoldGradId = `jc-env-fold-l-${uid}`;
+  const rightFoldGradId = `jc-env-fold-r-${uid}`;
+  const bottomFoldGradId = `jc-env-fold-b-${uid}`;
+  const clipId = `jc-env-clip-${uid}`;
 
   return (
     <svg
@@ -57,13 +60,13 @@ function EnvelopeGraphic({ side }: { side: 'left' | 'right' }) {
           <stop offset="100%" stopColor="#f2ebf7" />
         </linearGradient>
 
-        <clipPath id={`jc-env-clip-${side}`}>
+        <clipPath id={clipId}>
           <rect x="6" y="6" width="408" height="288" rx="22" />
         </clipPath>
       </defs>
 
       {/* Main rounded envelope body */}
-      <g clipPath={`url(#jc-env-clip-${side})`}>
+      <g clipPath={`url(#${clipId})`}>
         <rect x="6" y="6" width="408" height="288" rx="22" fill={`url(#${bodyGradId})`} />
 
         {/* Left inner diagonal wing */}
@@ -135,39 +138,25 @@ export function FinalCtaBanner() {
     >
       <div className="max-w-[1280px] mx-auto px-3 sm:px-5 relative z-10">
         {/* Card matching exact luminous violet-indigo wash & soft diffused elevation */}
-        <div className="jc-cta-newsletter-bg relative rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/85 min-h-[340px] sm:min-h-[390px] lg:min-h-[420px] px-6 py-16 sm:px-12 sm:py-20 flex flex-col items-center justify-center text-center shadow-[0_28px_68px_-14px_rgba(48,26,255,0.24),0_10px_28px_rgba(28,18,120,0.06)]">
-          {/* Left tilted 3D white envelope */}
+        <div className="jc-cta-newsletter-bg relative rounded-[24px] sm:rounded-[32px] overflow-hidden border border-white/85 min-h-[360px] sm:min-h-[390px] lg:min-h-[420px] px-5 pt-14 pb-24 sm:px-12 sm:py-20 flex flex-col items-center justify-center text-center shadow-[0_28px_68px_-14px_rgba(48,26,255,0.24),0_10px_28px_rgba(28,18,120,0.06)]">
+          {/* Left tilted 3D white envelope (single responsive instance to avoid duplicate SVG IDs) */}
           <div
             aria-hidden="true"
-            className="hidden sm:block absolute -left-[58px] lg:-left-[56px] -bottom-[60px] lg:-bottom-[62px] w-[285px] md:w-[340px] lg:w-[400px] aspect-[420/300] rotate-[10.5deg] origin-bottom-left pointer-events-none select-none z-0"
+            className="absolute -left-[24px] sm:-left-[58px] lg:-left-[56px] -bottom-[26px] sm:-bottom-[60px] lg:-bottom-[62px] w-[150px] sm:w-[285px] md:w-[340px] lg:w-[400px] aspect-[420/300] rotate-[10.5deg] origin-bottom-left pointer-events-none select-none z-0"
           >
-            <EnvelopeGraphic side="left" />
+            <EnvelopeGraphic />
           </div>
 
           {/* Right tilted 3D white envelope */}
           <div
             aria-hidden="true"
-            className="hidden sm:block absolute -right-[58px] lg:-right-[56px] -bottom-[60px] lg:-bottom-[62px] w-[285px] md:w-[340px] lg:w-[400px] aspect-[420/300] -rotate-[10.5deg] origin-bottom-right pointer-events-none select-none z-0"
+            className="absolute -right-[24px] sm:-right-[58px] lg:-right-[56px] -bottom-[26px] sm:-bottom-[60px] lg:-bottom-[62px] w-[150px] sm:w-[285px] md:w-[340px] lg:w-[400px] aspect-[420/300] -rotate-[10.5deg] origin-bottom-right pointer-events-none select-none z-0"
           >
-            <EnvelopeGraphic side="right" />
-          </div>
-
-          {/* Compact mobile corner envelopes so copy stays clear & unobstructed */}
-          <div
-            aria-hidden="true"
-            className="sm:hidden absolute -left-[26px] -bottom-[28px] w-[154px] aspect-[420/300] rotate-[10.5deg] origin-bottom-left pointer-events-none select-none opacity-95 z-0"
-          >
-            <EnvelopeGraphic side="left" />
-          </div>
-          <div
-            aria-hidden="true"
-            className="sm:hidden absolute -right-[26px] -bottom-[28px] w-[154px] aspect-[420/300] -rotate-[10.5deg] origin-bottom-right pointer-events-none select-none opacity-95 z-0"
-          >
-            <EnvelopeGraphic side="right" />
+            <EnvelopeGraphic />
           </div>
 
           {/* Centered typographic lockup matching exact reference hierarchy */}
-          <div className="relative z-10 max-w-[660px] mx-auto flex flex-col items-center pb-2 sm:pb-5">
+          <div className="relative z-10 w-full max-w-[660px] mx-auto flex flex-col items-center text-center pb-2 sm:pb-5">
             <h2
               id="cta-final-heading"
               className="font-bold text-[clamp(2rem,5.2vw,3.95rem)] leading-[1.03] tracking-[-0.035em] text-white text-balance"
@@ -187,12 +176,12 @@ export function FinalCtaBanner() {
               premières ventes sur WhatsApp.
             </p>
 
-            <div className="mt-6 sm:mt-7">
+            <div className="mt-6 sm:mt-7 flex justify-center">
               <a
                 href={WHATSAPP_PAY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 rounded-[10px] bg-[#000000] hover:bg-[#171717] text-white font-semibold text-[13.5px] sm:text-[14.5px] px-5 sm:px-6 py-2.5 sm:py-3 shadow-[0_12px_26px_rgba(0,0,0,0.34)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-3"
+                className="group inline-flex items-center justify-center gap-1.5 rounded-[10px] bg-[#000000] hover:bg-[#171717] text-white font-semibold text-[13.5px] sm:text-[14.5px] px-5 sm:px-6 py-2.5 sm:py-3 shadow-[0_12px_26px_rgba(0,0,0,0.34)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-3"
               >
                 <span>Rejoindre la formation</span>
                 <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.2] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

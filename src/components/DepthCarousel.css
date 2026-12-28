@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 320px;
+  min-height: 360px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -20,9 +20,9 @@
 }
 
 .depth-carousel:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 2px solid #0099ff;
   outline-offset: 4px;
-  border-radius: 12px;
+  border-radius: 16px;
 }
 
 .depth-carousel__stage {
@@ -37,13 +37,30 @@
   left: 50%;
   transform-origin: center center;
   overflow: hidden;
-  background: #0b0d12;
+  background: #ffffff;
+  border: 1px solid rgba(15, 94, 204, 0.14);
   box-shadow:
-    0 30px 60px -20px rgba(0, 0, 0, 0.65),
-    0 8px 20px -10px rgba(0, 0, 0, 0.5);
+    0 28px 60px -18px rgba(15, 50, 118, 0.24),
+    0 10px 22px -10px rgba(15, 94, 204, 0.14);
   will-change: transform, opacity, filter;
   cursor: pointer;
   transform: translate(-50%, -50%);
+}
+
+.depth-carousel__card.is-active {
+  cursor: zoom-in;
+  border-color: rgba(15, 94, 204, 0.34);
+  box-shadow:
+    0 34px 72px -20px rgba(15, 76, 178, 0.32),
+    0 12px 28px -10px rgba(15, 94, 204, 0.18);
+}
+
+.depth-carousel__card.is-contain {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9ff 100%);
 }
 
 .depth-carousel__img {
@@ -53,6 +70,11 @@
   display: block;
   pointer-events: none;
   -webkit-user-drag: none;
+}
+
+.depth-carousel__img.is-contain {
+  object-fit: contain;
+  border-radius: 10px;
 }
 
 .depth-carousel__tint {
@@ -68,25 +90,30 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 3000;
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(15, 94, 204, 0.2);
   border-radius: 999px;
-  background: rgba(18, 20, 26, 0.55);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
-  color: #fff;
+  box-shadow: 0 10px 24px rgba(15, 50, 118, 0.12);
+  color: #0b111e;
   cursor: pointer;
   transition:
     background 0.2s ease,
     border-color 0.2s ease,
-    transform 0.2s ease;
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .depth-carousel__arrow:hover {
-  background: rgba(28, 31, 40, 0.85);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: #0f5ecc;
+  border-color: #0f5ecc;
+  color: #fff;
+  box-shadow: 0 14px 28px rgba(15, 94, 204, 0.28);
 }
 
 .depth-carousel__arrow:active {
@@ -94,34 +121,40 @@
 }
 
 .depth-carousel__arrow--prev {
-  left: 16px;
+  left: 12px;
 }
 
 .depth-carousel__arrow--next {
-  right: 16px;
+  right: 12px;
 }
 
 .depth-carousel__dots {
   position: absolute;
-  bottom: 16px;
+  bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3000;
   display: flex;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 7px;
+  max-width: calc(100% - 24px);
+  overflow-x: auto;
   padding: 8px 12px;
   border-radius: 999px;
-  background: rgba(14, 16, 22, 0.4);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 94, 204, 0.12);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(15, 50, 118, 0.08);
 }
 
 .depth-carousel__dot {
+  flex: 0 0 auto;
   width: 7px;
   height: 7px;
   padding: 0;
   border: none;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.32);
+  background: rgba(15, 94, 204, 0.25);
   cursor: pointer;
   transition:
     width 0.25s ease,
@@ -130,7 +163,22 @@
 
 .depth-carousel__dot.is-active {
   width: 20px;
-  background: #fff;
+  background: #0f5ecc;
+}
+
+@media (max-width: 640px) {
+  .depth-carousel__arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .depth-carousel__arrow--prev {
+    left: 6px;
+  }
+
+  .depth-carousel__arrow--next {
+    right: 6px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

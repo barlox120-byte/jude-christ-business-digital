@@ -42,7 +42,10 @@ export interface DepthCarouselProps {
   loop?: boolean;
   showControls?: boolean;
   showIndicators?: boolean;
+  imageFit?: 'cover' | 'contain';
+  captureWheel?: boolean;
   onChange?: (index: number, item: DepthCarouselItem) => void;
+  onSelect?: (index: number, item: DepthCarouselItem) => void;
   className?: string;
 }
 
@@ -67,7 +70,10 @@ export const DepthCarousel = ({
   loop = true,
   showControls = true,
   showIndicators = true,
+  imageFit = 'cover',
+  captureWheel = false,
   onChange,
+  onSelect,
   className = ''
 }: DepthCarouselProps) => {
   const data = useMemo(() => (Array.isArray(items) ? items : []).map(normalizeItem), [items]);
@@ -84,6 +90,7 @@ export const DepthCarousel = ({
   const scaleRef = useRef(1);
   const cfgRef = useRef<any>({});
   const onChangeRef = useRef(onChange);
+  const onSelectRef = useRef(onSelect);
 
   const dragRef = useRef<any>(null);
   const wheelTimerRef = useRef<any>(null);
@@ -93,11 +100,13 @@ export const DepthCarousel = ({
   const [active, setActive] = useState(0);
 
   onChangeRef.current = onChange;
+  onSelectRef.current = onSelect;
   cfgRef.current = {
     count,
     depth,
     spread,
     tilt,
+    captureWheel,
     tiltDirection,
     visibleCards,
     falloff,
@@ -226,9 +235,11 @@ export const DepthCarousel = ({
     const onWheel = (e: WheelEvent) => {
       const cfg = cfgRef.current;
       if (cfg.count < 2) return;
+      const isHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      if (!isHorizontal && !cfg.captureWheel) return;
       e.preventDefault();
       tweenRef.current?.kill();
-      const raw = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      const raw = isHorizontal ? e.deltaX : e.deltaY;
       const delta = e.deltaMode === 1 ? raw * 24 : raw;
       const step = clamp(delta / (cfg.cardWidth * 0.9), -0.6, 0.6);
       posRef.current += step;
@@ -246,6 +257,7 @@ export const DepthCarousel = ({
   const onPointerDown = useCallback((e: React.PointerEvent) => {
     const cfg = cfgRef.current;
     if (cfg.count < 2) return;
+    if ((e.target as HTMLElement | null)?.closest('button')) return;
     tweenRef.current?.kill();
     dragRef.current = {
       x: e.clientX,
@@ -308,9 +320,13 @@ export const DepthCarousel = ({
   const onCardClick = useCallback(
     (index: number) => {
       if (dragRef.current?.moved) return;
+      if (index === focusRef.current && onSelectRef.current) {
+        onSelectRef.current(index, data[index]);
+        return;
+      }
       setFocus(index, true);
     },
-    [setFocus]
+    [setFocus, data]
   );
 
   useEffect(() => {
@@ -377,8 +393,8 @@ export const DepthCarousel = ({
       className={`depth-carousel ${className}`.trim()}
       style={{ '--dc-perspective': `${perspective}px` } as any}
       role="group"
-      aria-roledescription="carousel"
-      aria-label="Depth carousel"
+      aria-roledescription="carrousel"
+      aria-label="Galerie de résultats personnels"
       tabIndex={0}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -390,15 +406,20 @@ export const DepthCarousel = ({
         {data.map((item, i) => (
           <div
             key={i}
-            className="depth-carousel__card"
+            className={`depth-carousel__card${active === i ? ' is-active' : ''}${imageFit === 'contain' ? ' is-contain' : ''}`}
             ref={el => { cardRefs.current[i] = el; }}
             style={{ width: cardWidth, height: cardHeight, borderRadius: radius }}
-            aria-roledescription="slide"
-            aria-label={`${i + 1} of ${count}`}
+            aria-roledescription="diapositive"
+            aria-label={`${i + 1} sur ${count}`}
             aria-hidden={active !== i}
             onClick={() => onCardClick(i)}
           >
-            <img className="depth-carousel__img" src={item.image} alt={item.alt || ''} draggable={false} />
+            <img
+              className={`depth-carousel__img${imageFit === 'contain' ? ' is-contain' : ''}`}
+              src={item.image}
+              alt={item.alt || ''}
+              draggable={false}
+            />
             <span
               className="depth-carousel__tint"
               ref={el => { overlayRefs.current[i] = el; }}
@@ -413,7 +434,7 @@ export const DepthCarousel = ({
           <button
             type="button"
             className="depth-carousel__arrow depth-carousel__arrow--prev"
-            aria-label="Previous slide"
+            aria-label="Capture précédente"
             onClick={() => navigateBy(-1)}
           >
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -430,7 +451,7 @@ export const DepthCarousel = ({
           <button
             type="button"
             className="depth-carousel__arrow depth-carousel__arrow--next"
-            aria-label="Next slide"
+            aria-label="Capture suivante"
             onClick={() => navigateBy(1)}
           >
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -448,14 +469,14 @@ export const DepthCarousel = ({
       )}
 
       {showIndicators && count > 1 && (
-        <div className="depth-carousel__dots" role="tablist" aria-label="Slides">
+        <div className="depth-carousel__dots" role="tablist" aria-label="Diapositives">
           {data.map((_, i) => (
             <button
               key={i}
               type="button"
               role="tab"
               aria-selected={active === i}
-              aria-label={`Go to slide ${i + 1}`}
+              aria-label={`Aller à la capture ${i + 1}`}
               className={`depth-carousel__dot${active === i ? ' is-active' : ''}`}
               onClick={() => setFocus(i, true)}
             />
